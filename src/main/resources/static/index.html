@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GDAirlines | Vuelos y reservas</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/cuentas.js" defer></script>
+</head>
+<body>
+  <header><div class="wrap nav"><a href="/" class="brand">GD<span>Airlines</span></a>
+    <nav aria-label="Principal"><a href="#consulta">Consultar reserva</a> <a href="#cuenta">Mi cuenta</a></nav></div></header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>Encuentra tu próximo vuelo</h1>
+      <p>Compara horarios, tarifas y cupos para viajar dentro de Colombia.</p>
+    </section>
+    <section class="panel" aria-labelledby="titulo-busqueda">
+      <h2 id="titulo-busqueda">Buscar vuelos</h2>
+      <form id="busqueda" class="search">
+        <label>Origen<input name="origen" list="aeropuertos" value="BOG" maxlength="3" pattern="[A-Za-z]{3}" required></label>
+        <label>Destino<input name="destino" list="aeropuertos" value="MDE" maxlength="3" pattern="[A-Za-z]{3}" required></label>
+        <datalist id="aeropuertos">
+          <option value="BOG">Bogotá</option><option value="MDE">Medellín</option><option value="CTG">Cartagena</option>
+        </datalist>
+        <label>Fecha de viaje<input type="date" name="fecha" required></label>
+        <button>Buscar vuelos</button>
+      </form>
+      <p id="estado-busqueda" role="status"></p>
+      <div id="vuelos"></div>
+    </section>
+    <section id="reserva" class="panel" hidden aria-labelledby="titulo-reserva">
+      <h2 id="titulo-reserva" tabindex="-1">Reservar vuelo</h2>
+      <p id="vuelo-elegido"></p>
+      <form id="pasajero" class="fields">
+        <label>Nombre completo<input name="nombre" maxlength="120" autocomplete="name" required></label>
+        <label>Correo electrónico<input type="email" name="correo" maxlength="254" autocomplete="email" required></label>
+        <button>Confirmar reserva</button>
+      </form>
+      <p id="estado-reserva" role="status"></p>
+      <div id="confirmacion" aria-live="polite"></div>
+    </section>
+    <section id="consulta" class="panel" aria-labelledby="titulo-consulta">
+      <h2 id="titulo-consulta">Consultar una reserva</h2>
+      <form id="consulta-form" class="fields">
+        <label>Código de reserva<input name="codigo" minlength="32" maxlength="32"
+          pattern="[A-Fa-f0-9]{32}" spellcheck="false" required></label>
+        <button>Consultar</button>
+      </form>
+      <p id="estado-consulta" role="status"></p>
+      <div id="itinerario" aria-live="polite"></div>
+    </section>
+    <section id="cuenta" class="panel" aria-labelledby="titulo-cuenta">
+      <h2 id="titulo-cuenta">Mi cuenta</h2>
+      <div id="acceso">
+        <h3>Iniciar sesión</h3>
+        <form id="entrar" class="fields">
+          <label>Correo de la cuenta<input name="correo" type="email" autocomplete="username" required></label>
+          <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+          <button>Entrar</button>
+        </form>
+        <h3 class="subseccion">Crear cuenta</h3>
+        <form id="registro" class="fields">
+          <label>Nombre<input name="nombre" autocomplete="name" maxlength="120" required></label>
+          <label>Correo de registro<input name="correo" type="email" autocomplete="email" maxlength="254" required></label>
+          <label>Nueva contraseña<input name="clave" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+          <button>Crear cuenta</button>
+        </form>
+      </div>
+      <div id="perfil" hidden>
+        <p id="cuenta-nombre"></p>
+        <form id="salir"><button>Cerrar sesión</button></form>
+        <h3 class="subseccion">Mis reservas</h3>
+        <div id="historial"></div>
+      </div>
+      <p id="cuenta-estado" role="status"></p>
+    </section>
+    <section id="administracion" class="panel" hidden aria-labelledby="titulo-admin">
+      <h2 id="titulo-admin">Administración</h2>
+      <form id="vuelo-admin" class="fields">
+        <label>Número de vuelo<input name="numero" maxlength="24" required></label>
+        <label>Origen (IATA)<input name="origen" list="aeropuertos" maxlength="3" pattern="[A-Za-z]{3}" required></label>
+        <label>Destino (IATA)<input name="destino" list="aeropuertos" maxlength="3" pattern="[A-Za-z]{3}" required></label>
+        <label>Salida<input name="salida" type="datetime-local" required></label>
+        <label>Llegada<input name="llegada" type="datetime-local" required></label>
+        <label>Precio COP<input name="precio" type="number" min="0.01" max="9999999999.99" step="0.01" required></label>
+        <label>Cupos disponibles<input name="cupos" type="number" min="0" max="2147483647" step="1" required></label>
+        <button>Crear vuelo</button>
+        <button type="button" id="cancelar-edicion" hidden>Cancelar edición</button>
+      </form>
+      <p id="admin-estado" role="status"></p>
+      <h3 class="subseccion">Vuelos</h3>
+      <div id="admin-vuelos" class="table-scroll"></div>
+      <h3 class="subseccion">Reservas</h3>
+      <div id="admin-reservas" class="table-scroll"></div>
+    </section>
+  </main>
+  <footer class="wrap">GDAirlines · Horarios de Colombia · Tarifas en COP</footer>
+  <template id="vuelo-card">
+    <article class="flight"><div><h3></h3><p data-horario></p></div>
+      <div><strong data-precio></strong><p data-cupos></p></div>
+      <button type="button">Elegir vuelo</button>
+    </article>
+  </template>
+</body>
+</html>
