@@ -60,3 +60,7 @@ La API usa la cookie de sesión de Spring Security. Para registro, entrada, sali
 | GET | `/api/admin/reservas` | Listar reservas para administración |
 
 Ejecuta `.\gradlew.bat test` para comprobar las reglas de cupos y de asignación de reservas a la cuenta autenticada.
+
+## CORS
+
+El frontend integrado usa el mismo origen que la API. Para un frontend en otro origen, define `GD_CORS_ORIGENES` con los orígenes permitidos separados por comas, por ejemplo `http://localhost:5500,http://localhost:5173`. Incluye el protocolo y el puerto, sin rutas ni barra final. Una lista vacía mantiene bloqueadas las solicitudes de otros orígenes. Si usas sesiones desde otro origen compatible con la cookie, envía las peticiones con `credentials: "include"` y aplica el flujo CSRF descrito arriba.
